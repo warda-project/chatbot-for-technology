@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة BTEC IT التفاعلية | ZUBAIDAH BENT AL HARETH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0B1E3D;       /* أزرق نفطي داكن */
+            --btec-gold: #D4932A;     /* ذهبي BTEC */
+            --electric-blue: #00B4FF; /* أزرق كهربائي */
+            --text-light: #F5F7FA;
+            --card-bg: #132A50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* الهيدر والشعار */
+        header {
+            background: linear-gradient(135deg, #07152B, #132A50);
+            padding: 20px 40px;
+            border-bottom: 3px solid var(--btec-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .brand-title {
+            font-family: 'Space Grotesk', 'Tajawal', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .brand-title span {
+            color: var(--btec-gold);
+        }
+
+        .school-tag {
+            font-size: 0.9rem;
+            color: var(--electric-blue);
+            font-weight: bold;
+        }
+
+        /* شريط التنبيهات الحي (Ticker) */
+        .ticker-wrap {
+            width: 100%;
+            background: rgba(212, 147, 42, 0.15);
+            border-bottom: 1px solid var(--btec-gold);
+            overflow: hidden;
+            padding: 10px 0;
+        }
+
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .ticker-item i {
+            color: var(--electric-blue);
+            margin-left: 8px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 968px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        /* بطاقات الأقسام */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(0, 180, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--electric-blue);
+        }
+
+        .card-title {
+            color: var(--btec-gold);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* المساعد الذكي */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 450px;
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            background: rgba(7, 21, 43, 0.6);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            max-width: 85%;
+            line-height: 1.6;
+        }
+
+        .msg-bot {
+            background: #1b3a6b;
+            color: var(--text-light);
+            align-self: flex-start;
+            border-right: 4px solid var(--electric-blue);
+        }
+
+        .msg-user {
+            background: var(--btec-gold);
+            color: #000;
+            font-weight: bold;
+            margin-right: auto;
+            border-left: 4px solid #fff;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"], select {
+            background: #07152B;
+            border: 1px solid var(--electric-blue);
+            color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        input[type="text"] { flex: 1; }
+
+        button {
+            background: var(--btec-gold);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--electric-blue);
+            color: #fff;
+            box-shadow: 0 0 15px var(--electric-blue);
+        }
+
+        /* لوحة المعايير P/M/D والبحث */
+        .search-box {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .badge-p { background: #28a745; color: white; }
+        .badge-m { background: #17a2b8; color: white; }
+        .badge-d { background: var(--btec-gold); color: black; }
+
+        .unit-item {
+            background: rgba(7, 21, 43, 0.4);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .unit-item:hover {
+            border-color: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        /* قسم التنبيهات الرسمي */
+        .policy-list {
+            list-style: none;
+        }
+
+        .policy-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+        }
+
+        .policy-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--electric-blue);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-title">BTEC <span>IT</span> HUB</div>
+        <div class="school-tag">ZUBAIDAH BENT AL HARETH</div>
+    </header>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item"><i class="fa-solid fa-bullhorn"></i> وزارة التربية والتعليم: اعتماد تحديثات تسليم التقييمات للعام الحالي.</div>
+            <div class="ticker-item"><i class="fa-solid fa-circle-exclamation"></i> Pearson: تحديث معايير التحقق الداخلي (IV) لوحدات البرمجة والأمن السيبراني.</div>
+            <div class="ticker-item"><i class="fa-solid fa-bell"></i> تذكير: موعد رفع أدلة الطالبات المتميزات (Distinction) قريباً.</div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <main style="display: flex; flex-direction: column; gap: 30px;">
+            
+            <section class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-robot" style="color: var(--electric-blue);"></i>
+                    مساعد BTEC IT الذكي (السياق الكامل للكتب والمعايير)
+                </div>
+                <div class="chat-container">
+                    <div class="chat-box" id="chatBox">
+                        <div class="message msg-bot">
+                            مرحباً بكِ في فضاء BTEC IT. أنا مساعدكِ الذكي لمستويات العاشر، الأول ثانوي، والتوجيهي. اسألني عن معايير النجاح (P)، التميز (M)، والإبداع (D)، أو خطوات تنفيذ المهارات والفقرات المطلوبة بالكتب المعتمدة!
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <select id="levelSelect" style="width: 140px;">
+                            <option value="all">كل المستويات</option>
+                            <option value="10">الصف العاشر</option>
+                            <option value="11">الأول ثانوي</option>
+                            <option value="12">التوجيهي</option>
+                        </select>
+                        <input type="text" id="userInput" placeholder="اسأل عن معيار محدد، مهارة، أو شرح لفقرة من كتاب بيرسون...">
+                        <button onclick="askAssistant()">إرسال <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-magnifying-glass" style="color: var(--btec-gold);"></i>
+                    البحث السريع المرجع في الوحدات والمعايير
+                </div>
+                <input type="text" class="search-box" id="searchBar" onkeyup="searchUnits()" placeholder="اكتب اسم الوحدة أو المعيار للوصول الفوري (مثال: سيبراني، SQL، شبكات)...">
+                
+                <div id="unitsContainer">
+                    <div class="unit-item" data-tags="سيبراني امن حماية اختراق">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <strong>الوحدة 11: أساسيات الأمن السيبراني (Cybersecurity Basics)</strong>
+                            <span style="color: var(--electric-blue);">المستوى الثالث</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #a0aec0; margin-bottom: 8px;">تشمل مهارات التحليل وتحري الاختراقات مثل SQL Injection وحماية الشبكات.</p>
+                        <span class="level-badge badge-p">P1: تحديد التهديدات</span>
+                        <span class="level-badge badge-m">M1: تحليل الثغرات</span>
+                        <span class="level-badge badge-d">D1: ابتكار استراتيجية دفاعية</span>
+                    </div>
+                    <div class="unit-item" data-tags="بيانات قواعد SQL ذكاء">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <strong>الوحدة 6: تكنولوجيا البيانات والذكاء الاصطناعي</strong>
+                            <span style="color: var(--electric-blue);">المستوى الثاني والثالث</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #a0aec0; margin-bottom: 8px;">بناء نماذج الانحدار وتطوير النظم البرمجية التفاعلية.</p>
+                        <span class="level-badge badge-p">P2: استعلام البيانات</span>
+                        <span class="level-badge badge-m">M2: تقييم النموذج</span>
+                        <span class="level-badge badge-d">D2: تحسين دقة الأداء</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside style="display: flex; flex-direction: column; gap: 30px;">
+            <section class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-building-columns" style="color: var(--electric-blue);"></i>
+                    تحديثات السياسات والتربية
+                </div>
+                <ul class="policy-list">
+                    <li class="policy-item">
+                        إرشادات التوثيق ومنع الانتحال العلمي (Plagiarism) في التقارير الفنية.
+                        <span>تحديث: وزارة التربية والتعليم والتحقق الخارجي</span>
+                    </li>
+                    <li class="policy-item">
+                        توفير حزم الأدلة الرقمية (Digital Evidence Kits) لمهارات البرمجة والشبكات.
+                        <span>تحديث: معايير Pearson الدولية</span>
+                    </li>
+                    <li class="policy-item">
+                        آلية تقييم العروض التقديمية والمشاريع العملية لصفوف العاشر والحادي عشر.
+                        <span>تحديث: إدارة الامتحانات والاختبارات</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="card" style="border-color: var(--btec-gold);">
+                <div class="card-title">
+                    <i class="fa-solid fa-share-nodes" style="color: var(--btec-gold);"></i>
+                    مشاركة المنصة التفاعلية
+                </div>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; line-height: 1.5;">هذا الموقع يدعم المشاركة والتشغيل الفوري التفاعلي من أي مكان وفي أي وقت مع الطلاب والزملاء.</p>
+                <button onclick="copyCurrentLink()" style="width: 100%;"><i class="fa-solid fa-link"></i> نسخ رابط المنصة الفوري</button>
+            </section>
+        </aside>
+
+    </div>
+
+    <script>
+        // قاعدة معرفية محلية تحاكي الـ Context الخاص بكتب BTEC IT المعتمدة من بيرسون للرد الفوري
+        const btecKnowledgeBase = [
+            { keywords: ["معيار", "معايير", "p", "m", "d"], response: "في نظام BTEC IT تنقسم المعايير إلى: <br><b>Pass (P):</b> المهارات الأساسية المطلوبة للنجاح مثل تحديد المفاهيم والخطوات الأساسية.<br><b>Merit (M):</b> تتطلب التحليل والمقارنة والتوضيح المعمق لسبب اختيار التقنية.<br><b>Distinction (D):</b> تقييم شامل، وابتكار حلول مستقلة مع التبرير النقدي المدعم بالأدلة." },
+            { keywords: ["سيبراني", "امن", "sql injection", "اختراق"], response: "الوحدة 11 (الأمن السيبراني): تتطلب من طالبات العاشر والأول ثانوي فهم ثغرات حقن القواعد (SQL Injection). المهارة الأساسية تشمل إدخال الرموز غير المصرح بها للوصول للبيانات. للـ Pass يُطلب وصف الثغرة، ولـ Merit تحليل أثرها على المؤسسة، ولـ Distinction بناء جدار حماية برمي يمنع الهجوم تماماً." },
+            { keywords: ["بيانات", "ذكاء", "انحدار", "نظام"], response: "وحدات علم البيانات والذكاء الاصطناعي تركز على بناء النماذج البرمجية وتطوير واجهات تفاعلية. المعيار العملي يركز على قدرة الطالبة على تغذية النموذج بالبيانات، وتفسير المخرجات وبناء تقرير تقييمي متكامل خالٍ من الانتحال العلمي." },
+            { keywords: ["خطوات عمل", "فقرة", "مهارة"], response: "عند تنفيذ أي مهارة عملية في كتب BTEC IT (مثل إعداد شبكة أو كتابة كود برمي)، يجب على الطالبة توثيق الخطوات بلقطات شاشة واضحة (Screenshots) مع كتابة تعليق يشرح ماذا تفعل هذه الخطوة لضمان تحقيق المعيار بالكامل وعدم رفض الدليل من قبل المحقق الداخلي (IV)." }
+        ];
+
+        function askAssistant() {
+            const inputField = document.getElementById("userInput");
+            const chatBox = document.getElementById("chatBox");
+            const query = inputField.value.trim().toLowerCase();
+
+            if (query === "") return;
+
+            // إضافة رسالة المستخدم
+            chatBox.innerHTML += `<div class="message msg-user">${inputField.value}</div>`;
+            
+            // البحث عن إجابة مطابقة
+            let reply = "لم أجد سياقاً دقيقاً في الكتب الحالية لهذه العبارة، ولكن كـ BTEC AI Assistant، أذكرك بضرورة مطابقة التقارير لمعايير التحقق الدولي لبيرسون ومراجعة دليل الوحدة المطلوبة.";
+            
+            for (let item of btecKnowledgeBase) {
+                if (item.keywords.some(keyword => query.includes(keyword))) {
+                    reply = item.response;
+                    break;
+                }
+            }
+
+            // محاكاة الرد الذكي الفوري
+            setTimeout(() => {
+                chatBox.innerHTML += `<div class="message msg-bot">${reply}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 400);
+
+            inputField.value = "";
+        }
+
+        // نظام البحث السريع المتفاعل في المعايير والوحدات
+        function searchUnits() {
+            const filter = document.getElementById('searchBar').value.toLowerCase();
+            const units = document.getElementsByClassName('unit-item');
+
+            for (let i = 0; i < units.length; i++) {
+                let tags = units[i].getAttribute('data-tags');
+                let text = units[i].textContent;
+                if (text.toLowerCase().includes(filter) || (tags && tags.toLowerCase().includes(filter))) {
+                    units[i].style.display = "";
+                } else {
+                    units[i].style.display = "none";
+                }
+            }
+        }
+
+        // نسخ الرابط الحالي لتسهيل التفاعل والمشاركة من أي مكان
+        function copyCurrentLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("تم نسخ رابط المنصة بنجاح! يمكنك الآن مشاركته مع الزملاء والطلبة لفتحه مباشرة.");
+        }
+    </script>
+</body>
+</html>
